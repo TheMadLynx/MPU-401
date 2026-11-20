@@ -281,7 +281,7 @@ module mpu401_ga
 	
 	assign SYC_OUT = syc_out | ~clk_en;
 	
-	assign SRCK = e_div4 ^ (clk_en | host_unk);
+	assign SRCK = ~e_div4 ^ (clk_en | host_unk);
 	
 	reg syc_in;
 	
