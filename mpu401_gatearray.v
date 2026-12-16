@@ -117,7 +117,7 @@ module mpu401_ga
 		if (mcu_command_write)
 		begin
 			mcu_status0 <= mcu_address_latch[0];
-			mcu_command <= host_data_filtered;
+			mcu_command <= mcu_data_filtered;
 		end
 	end
 	
