@@ -99,7 +99,7 @@ module mpu401_ga
 	always @(*)
 	begin
 		if (AS)
-			mcu_address_latch <= host_data_filtered;
+			mcu_address_latch <= mcu_data_filtered;
 	end
 	
 	assign MA = mcu_address_latch;
