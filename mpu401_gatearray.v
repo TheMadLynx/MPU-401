@@ -29,15 +29,15 @@ module mpu401_ga
 	input [7:0] HD_i,
 	output [7:0] HD_o,
 	output HD_z,
-	output pin14,
-	output pin15,
+	output NDSRG,
+	output NDRRG,
 	input FSK_IN,
 	output FSK_OUT,
-	output NWRES,
+	output NMRES,
 	output SYC_OUT,
 	input SYC_IN,
 	output SRCK,
-	input NDUST,
+	input NDNST,
 	input DSRD,
 	input DRRD,
 	input E,
@@ -140,8 +140,8 @@ module mpu401_ga
 	end
 	
 	assign DSR = mcu_status_dsr;
-	assign pin14 = ~mcu_status_dsr | DSRD;
-	assign pin15 = mcu_status_drr | DRRD;
+	assign NDSRG = ~mcu_status_dsr | DSRD;
+	assign NDRRG = mcu_status_drr | DRRD;
 	
 	assign MD_z = ~mcu_command_read;
 	assign MD_o[0] = mcu_address_latch[0] ? host_address : host_command[0];
@@ -153,7 +153,7 @@ module mpu401_ga
 	assign MD_o[6] = mcu_address_latch[0] ? mcu_status_drr : host_command[6];
 	assign MD_o[7] = mcu_address_latch[0] ? ~mcu_status_dsr : host_command[7];
 	
-	assign NWRES = ~(~NRESET);
+	assign NMRES = NRESET;
 
 	wire reset = ~NRESET;
 	reg e_div2;
@@ -287,7 +287,7 @@ module mpu401_ga
 	
 	always @(posedge e_div4)
 	begin
-		syc_in <= SYC_IN | NDUST;
+		syc_in <= SYC_IN | NDNST;
 	end
 	
 	reg syc_div2;
