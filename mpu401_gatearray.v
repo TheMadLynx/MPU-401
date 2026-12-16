@@ -328,7 +328,7 @@ module mpu401_ga
 			syc_div8 <= ~syc_div8;
 	end
 	
-	always @(negedge syc_div16 or posedge syc_rst)
+	always @(negedge syc_div8 or posedge syc_rst)
 	begin
 		if (syc_rst)
 			syc_div16 <= 1'h0;
