@@ -256,13 +256,14 @@ module mpu401_ga
 	reg syc_out;
 	
 	wire syc_out_en = fsk_div128 & fsk_div16;
+	wire fsk_sync_clr = fsk_sync & ~e_div4;
 
 	always @(*)
 	begin
-		if (fsk_sync)
-			syc_out_l <= 1'h0;
+		if (fsk_sync_clr)
+			syc_out_l = 1'h0;
 		else if (syc_out_en)
-			syc_out_l <= 1'h1;
+			syc_out_l = 1'h1;
 	end
 	
 	always @(posedge fsk_sync)
