@@ -339,6 +339,7 @@ module mpu401_ga
 	reg fsk_out_div2;
 	reg fsk_out_div4;
 	reg fsk_out_div8;
+	reg fsk_out_div16;
 	
 	wire fsk_out_tck = syc_sync_l | TCK;
 	
@@ -366,6 +367,14 @@ module mpu401_ga
 			fsk_out_div8 <= ~fsk_out_div8;
 	end
 	
-	assign FSK_OUT = ~fsk_out_div8;
+	always @(negedge fsk_out_div8 or posedge reset)
+	begin
+		if (reset)
+			fsk_out_div16 <= 1'h0;
+		else
+			fsk_out_div16 <= ~fsk_out_div16;
+	end
+
+	assign FSK_OUT = ~fsk_out_div16;
 	
 endmodule
